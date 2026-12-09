@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-022704-3A1B-CiglerConjecture14Wronskian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $k,n$, prove both equalities in the following polynomial identity in $\\mathbb Z[t]$.\n\n$$\n(-1)^{\\binom{k+1}{2}n+\\binom{k}{2}}\\,\nd_2^{(k)}\\bigl((k+1)n+k,t\\bigr)\n=\nL_{k+1}'(t)\\sum_{j=0}^{n}\\bigl(F_j^{(k)}(t)\\bigr)^2\n=\n\\det\\begin{pmatrix}\nF_n^{(k)}(t) & (F_n^{(k)})'(t) \\\\\nF_{n+1}^{(k)}(t) & (F_{n+1}^{(k)})'(t)\n\\end{pmatrix}.\n$$",
+          "title": "Cigler’s Conjecture 1.4 on the Wronskian formula for shift-two Motzkin Hankel determinants",
+          "value": "The formula evaluates the shift-two Hankel determinants in the size class $N\\equiv k\\pmod{k+1}$ through the same Lucas and Fibonacci polynomials that govern the shift-one determinants."
+        },
+        "zh": {
+          "statement": "证明对上述所有 $k,n$，以下两个等号均在 $\\mathbb Z[t]$ 中成立。\n\n$$\n(-1)^{\\binom{k+1}{2}n+\\binom{k}{2}}\\,\nd_2^{(k)}\\bigl((k+1)n+k,t\\bigr)\n=\nL_{k+1}'(t)\\sum_{j=0}^{n}\\bigl(F_j^{(k)}(t)\\bigr)^2\n=\n\\det\\begin{pmatrix}\nF_n^{(k)}(t) & (F_n^{(k)})'(t) \\\\\nF_{n+1}^{(k)}(t) & (F_{n+1}^{(k)})'(t)\n\\end{pmatrix}.\n$$",
+          "title": "Cigler 猜想 1.4 中移位二的 Motzkin Hankel 行列式的 Wronskian 公式",
+          "value": "该公式用同样支配移位一行列式的 Lucas 多项式和广义 Fibonacci 多项式，求出阶数满足 $N\\equiv k\\pmod{k+1}$ 的移位二 Hankel 行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "arXiv:2204.09910v4, §1, p. 8, Conjecture 1.4, the third line of equation (1.33).",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed this identity in arXiv:2204.09910v2 and retained both representations in v4. His arXiv:2309.15557, Conjecture 5, equation (12), restates the weighted sum. Shane Chern and Wenle Shi prove the full residue-r=k case in arXiv:2608.27208v1, Theorem 1.3 and §5.3.3. Their b=0 and c=t give the same moments. If G is their Fibonacci sequence with G_0=0 and G_1=1, then G_{j+1}(L_{k+1}) is Cigler’s F_j^{(k)}. Their Propositions 4.5 and 4.8 identify the polynomial quotients and the multiplier L_{k+1}′=(k+1)G_{k+1}. Proposition 4.10 and its proof give the Wronskian through the same change of normalization. Cigler’s zero-column antecedents (1.9) and (1.10) are credited to Naiomi T. Cameron and Andrew C. M. Yip and to Mohamed Elouafi, respectively.",
+        "revision": "c7d0727df7d562b7142b9c3a8dcc909f69fe20ab",
+        "sha256": "f6a95e7c9dc180b03bfad61f8025b401f007c71b20f029c041fa591a308facfc"
+      },
+      "state": "preparing",
+      "target_digest": "515cec267872215c67dcad10cc996dce6db95e28e9ae9942af704222e936afeb"
+    }
+  }
 }
