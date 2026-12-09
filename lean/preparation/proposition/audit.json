@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero, only height zero has value 1. At height zero, the up-step predecessor term is zero.",
+      "clause": "motzkin-moments",
+      "conclusion": "The recursive coefficients over ℤ[X] give M_{r,k}(t) with X representing t.",
+      "definitions": "The weighted path sum is the last-step recurrence. The three predecessor heights are k−1, k and k+1.",
+      "dependencies": "Polynomial ring over ℤ, natural recursion and the zero-height branch.",
+      "hypotheses": "Paths start at zero, stay nonnegative, and carry unit up and down weights and horizontal weight t at every height.",
+      "nonvacuity": "There is a unique path of length k ending at height k. Its weight is 1.",
+      "quantifiers": "All nonnegative path lengths and terminal heights.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, p. 1, equation (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant on Fin 0 is the empty determinant and equals 1.",
+      "clause": "shift-two-hankel",
+      "conclusion": "Specializing the Lean argument m to 2 gives d₂⁽ᵏ⁾(N,t).",
+      "definitions": "Fin N indexes the determinant and the entry at i,j is the Motzkin moment of length 2+i+j and terminal height k.",
+      "dependencies": "Matrix.of, Matrix.det and the weighted moment recurrence.",
+      "hypotheses": "The conjecture uses shift 2 and the same terminal height k in every entry.",
+      "nonvacuity": "For N=1 the single entry is M_{2,k}(t). In the target class, k≥1 gives N≥1.",
+      "quantifiers": "For all natural sizes N, with row and column indices 0 through N−1.",
+      "scope_and_credit": "Johann Cigler, v4, p. 2, equation (1.4) and the empty determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, F₀=1 and F₁=L_{k+1}. For k=1 the multiplier is L₂=t²−2.",
+      "clause": "lucas-fibonacci",
+      "conclusion": "Lean uses exactly these polynomial sequences. Its Polynomial.derivative is formal differentiation in the same indeterminate.",
+      "definitions": "Lucas polynomials start at 2 and t. The Fibonacci-type recurrence uses multiplier L_{k+1}(t) and subtracts the term two places earlier.",
+      "dependencies": "Polynomial recurrence over ℤ[X] and Mathlib formal differentiation.",
+      "hypotheses": "The paper uses F_{−1}=0 and F₀=1. Thus F₁=L_{k+1}, which supplies the second seed for the Lean recurrence on natural indices.",
+      "nonvacuity": "The recurrence yields actual integer polynomials at every index, and the n=0 weighted sum and Wronskian both equal the derivative of L_{k+1}.",
+      "quantifiers": "Every natural Lucas and Fibonacci index used in the target, for each k≥1.",
+      "scope_and_credit": "Johann Cigler, v4, pp. 4 and 6, equations (1.16) and (1.24).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1,n=0 all three expressions are 2t. For general n=0 the size is k and the weighted sum and Wronskian both equal L_{k+1}′.",
+      "clause": "residue-k-wronskian",
+      "conclusion": "The signed Hankel determinant equals the weighted sum of squares. The sum equals the displayed Wronskian. The conjunction records both equalities.",
+      "definitions": "The size is (k+1)n+k. The Hankel sign exponent is choose(k+1,2)n+choose(k,2). The range n+1 sums exactly j=0 through n, with multiplier L_{k+1}′. The Wronskian has rows n,n+1 with derivatives in the second column.",
+      "dependencies": "Nat.choose, Finset.range, finite determinants, and the definitions of the moment and polynomial sequences.",
+      "hypotheses": "The indeterminate remains formal over ℤ, with horizontal weight t and shift 2.",
+      "nonvacuity": "The identity applies to all positive columns and every size in the residue-k class, including k=1 and n=0.",
+      "quantifiers": "For every integer k≥1 and n≥0, encoded as natural k,n with 0<k.",
+      "scope_and_credit": "Johann Cigler, v4, p. 8, Conjecture 1.4, equation (1.33), third line. Shane Chern and Wenle Shi, arXiv:2608.27208v1, Theorem 1.3, r=k, and §5.3.3, supply the written proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c43ee583848dad849f44509d2f6b0bed26ab37fc1a70cc429b07e25a7aa88907",
+  "repository": "lean4human/L4H-20261209-022704-3A1B-CiglerConjecture14Wronskian",
+  "reviewer_operation": "site-review-J-vxrg0Is2wPhqpRBBIind8Cg1NaQzlL9SROyFad91o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual request, frozen manuscript, preparation copy and formal target all retain the full positive-column range, the size and sign in the third line of (1.33), and both polynomial equalities. The fixed target bytes reproduce the review digest. The later Chern–Shi proof specializes to b=0, c=t and r=k. Its product identity for Fibonacci polynomials and Lucas derivative identify the written result with the source normalization.",
+  "source_digest": "f6a95e7c9dc180b03bfad61f8025b401f007c71b20f029c041fa591a308facfc",
+  "target_id": "proposition"
+}
