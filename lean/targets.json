@@ -24,6 +24,30 @@
           "value": "该公式用同样支配移位一行列式的 Lucas 多项式和广义 Fibonacci 多项式，求出阶数满足 $N\\equiv k\\pmod{k+1}$ 的移位二 Hankel 行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-length path moment is 1 only at height zero. The n=0 term is included, and for k=1,n=0 the identity reads 2t=2t=2t.",
+        "correspondence": {
+          "conclusion": "The signed size-(k+1)n+k shift-two determinant equals the derivative-weighted sum through n, which equals the Wronskian of F_n and F_{n+1}.",
+          "correspondence": "The last-step recurrence supplies exactly the moments. F_1 follows from the index −1 seed, Finset.range (n+1) includes the final index, and the matrix rows and derivative columns have the source orientation.",
+          "definitions": "Equations (1.1), (1.4), (1.16) and (1.24) define the paths, Hankel determinant, Lucas polynomials and Fibonacci-type polynomials.",
+          "hypotheses": "The positive column k and the nonnegative size parameter n follow (1.23). Horizontal steps have weight t at every height, with t an indeterminate over ℤ.",
+          "reviewer": "site-review-J-vxrg0Is2wPhqpRBBIind8Cg1NaQzlL9SROyFad91o",
+          "scope": "This is the residue-k line. The three sibling records cover residue zero, residue k−1, and vanishing outside the three classes. The displayed identity uses indeterminate t.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §1, p. 8, Conjecture 1.4, third line of (1.33). The same chain appears in v2, p. 8, equation (33)."
+        },
+        "dependencies": "Cigler v4, pp. 1–2, 4–6 and 8. The frozen Lean target imports Mathlib polynomials, derivatives, natural binomial coefficients and finite matrices.",
+        "domains": "Natural path lengths and heights, positive column k, natural n, and integer polynomials in the single indeterminate t.",
+        "evidence": {
+          "audit_sha256": "cbaaa7e2fbb30855ad34afa273cf5442d8ea1947b6596e5ea54d21a19985f123",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c43ee583848dad849f44509d2f6b0bed26ab37fc1a70cc429b07e25a7aa88907"
+        },
+        "nonvacuity": "The size in this residue class is always at least k≥1, and both right-hand sides have an explicit polynomial value at n=0.",
+        "preparer": "site-publication-c7d0727df7d562b7142b9c3a8dcc909f69fe20ab",
+        "reviewer": "site-review-J-vxrg0Is2wPhqpRBBIind8Cg1NaQzlL9SROyFad91o",
+        "source_sha256": "f6a95e7c9dc180b03bfad61f8025b401f007c71b20f029c041fa591a308facfc",
+        "target_digest": "515cec267872215c67dcad10cc996dce6db95e28e9ae9942af704222e936afeb"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "c7d0727df7d562b7142b9c3a8dcc909f69fe20ab",
         "sha256": "f6a95e7c9dc180b03bfad61f8025b401f007c71b20f029c041fa591a308facfc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "515cec267872215c67dcad10cc996dce6db95e28e9ae9942af704222e936afeb"
     }
   }
